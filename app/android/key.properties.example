@@ -1,0 +1,6 @@
+# Copier ce fichier vers `key.properties` et renseigner vos propres valeurs locales.
+# NE JAMAIS publier `key.properties` ni le fichier `.jks` dans un dépôt Git public !
+storePassword=CHANGE_ME_STORE_PASSWORD
+keyPassword=CHANGE_ME_KEY_PASSWORD
+keyAlias=fleetfuel
+storeFile=keystore/release.jks

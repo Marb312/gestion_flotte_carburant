@@ -1,0 +1,38 @@
+# Dépendances Node.js
+node_modules/
+api/node_modules/
+
+# Fichiers sensibles & secrets (ne jamais publier !)
+.env
+api/.env
+*.jks
+*.keystore
+key.properties
+app/android/key.properties
+app/android/keystore/
+
+# Bases locales runtime
+api/data/*.db
+api/data/*.db-wal
+api/data/*.db-shm
+api/uploads/*
+!api/uploads/.gitkeep
+
+# Artefacts de compilation Flutter / Android
+app/build/
+app/.dart_tool/
+app/.flutter-plugins*
+app/.packages
+app/android/.gradle/
+app/android/app/debug/
+app/android/app/release/
+
+# Sorties APK locales (à joindre en Release GitHub ou au rendu examen)
+releases/*.apk
+
+# Divers éditeurs / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

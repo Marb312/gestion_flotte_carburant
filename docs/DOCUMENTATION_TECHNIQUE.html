@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Documentation Technique Complète — FleetFuel UIDT — Babacar Mar</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 15mm 13mm 15mm 13mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      color: #1b2631;
+      line-height: 1.46;
+      font-size: 9.7pt;
+      margin: 0;
+      padding: 0;
+    }
+    .cover {
+      min-height: 260mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 2px solid #0f4c81;
+      border-radius: 8px;
+      padding: 24px 28px;
+      background: linear-gradient(180deg, #ffffff 0%, #f4f7fa 100%);
+      page-break-after: always;
+    }
+    .cover-header {
+      text-align: center;
+      border-bottom: 3px solid #e67e22;
+      padding-bottom: 18px;
+    }
+    .cover-univ {
+      font-size: 16pt;
+      font-weight: 800;
+      color: #0f4c81;
+      letter-spacing: 0.5px;
+      margin: 0;
+    }
+    .cover-ufr {
+      font-size: 11pt;
+      color: #4a5a6a;
+      margin: 6px 0 0 0;
+    }
+    .cover-body {
+      text-align: center;
+      margin: 32px 0;
+    }
+    .badge-exam {
+      display: inline-block;
+      background: #0f4c81;
+      color: #ffffff;
+      padding: 6px 18px;
+      border-radius: 20px;
+      font-size: 9.8pt;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      margin-bottom: 16px;
+    }
+    .cover-title {
+      font-size: 25pt;
+      font-weight: 800;
+      color: #0f4c81;
+      margin: 8px 0;
+      line-height: 1.2;
+    }
+    .cover-subtitle {
+      font-size: 13.5pt;
+      font-weight: 600;
+      color: #e67e22;
+      margin: 8px 0 20px 0;
+    }
+    .cover-desc {
+      max-width: 86%;
+      margin: 0 auto;
+      color: #34495e;
+      font-size: 10.2pt;
+    }
+    .cover-meta {
+      background: #ffffff;
+      border: 1px solid #d5dfe8;
+      border-radius: 8px;
+      padding: 15px 20px;
+    }
+    .cover-meta table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0;
+    }
+    .cover-meta td {
+      padding: 5.5px 8px;
+      border: none;
+      border-bottom: 1px solid #edf2f6;
+      font-size: 9.8pt;
+    }
+    .cover-meta tr:last-child td { border-bottom: none; }
+    .cover-meta td.label {
+      width: 34%;
+      font-weight: 700;
+      color: #0f4c81;
+    }
+    .cover-footer {
+      text-align: center;
+      font-size: 8.8pt;
+      color: #5d6d7e;
+      padding-top: 10px;
+    }
+
+    h1 {
+      font-size: 15pt;
+      color: #0f4c81;
+      border-bottom: 2.5px solid #e67e22;
+      padding-bottom: 4px;
+      margin: 18px 0 9px 0;
+      page-break-after: avoid;
+    }
+    h2 {
+      font-size: 11.4pt;
+      color: #0f4c81;
+      margin: 12px 0 5px 0;
+      page-break-after: avoid;
+    }
+    p { margin: 4px 0 7px 0; text-align: justify; }
+    ul, ol { margin: 4px 0 8px 0; padding-left: 20px; }
+    li { margin-bottom: 3px; }
+    code {
+      background: #eef3f7;
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 8.5pt;
+      color: #0a3358;
+    }
+    pre {
+      background: #142230;
+      color: #ecf0f1;
+      padding: 9px 12px;
+      border-radius: 6px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 8.2pt;
+      line-height: 1.4;
+      overflow-x: auto;
+      page-break-inside: avoid;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 7px 0 11px 0;
+      font-size: 8.8pt;
+      page-break-inside: avoid;
+    }
+    th, td {
+      border: 1px solid #cfd9e3;
+      padding: 5.5px 7px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #0f4c81;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+
+    .callout {
+      background: #eef5fc;
+      border-left: 4px solid #0f4c81;
+      padding: 9px 12px;
+      border-radius: 4px;
+      margin: 9px 0;
+      font-size: 9pt;
+      page-break-inside: avoid;
+    }
+    .callout-warn {
+      background: #fef6ec;
+      border-left: 4px solid #e67e22;
+      padding: 9px 12px;
+      border-radius: 4px;
+      margin: 9px 0;
+      font-size: 9pt;
+      page-break-inside: avoid;
+    }
+    .page-break { page-break-before: always; }
+    .diagram-box {
+      border: 1px solid #d5dfe8;
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 9px;
+      margin: 8px 0 11px 0;
+      text-align: center;
+      page-break-inside: avoid;
+    }
+    .caption {
+      font-size: 8.3pt;
+      color: #5d6d7e;
+      font-style: italic;
+      margin-top: 4px;
+    }
+
+    /* Maquettes d'écrans mobiles */
+    .screens-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 11px;
+      margin: 8px 0 12px 0;
+      page-break-inside: avoid;
+    }
+    .phone {
+      border: 2px solid #2c3e50;
+      border-radius: 13px;
+      overflow: hidden;
+      background: #f4f7fa;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+      font-size: 7.2pt;
+    }
+    .phone-bar {
+      background: #0f4c81;
+      color: #fff;
+      padding: 5px 8px;
+      font-weight: 700;
+      font-size: 7.8pt;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .phone-content { padding: 6px; }
+    .mini-card {
+      background: #fff;
+      border: 1px solid #e1e8ef;
+      border-radius: 6px;
+      padding: 5px;
+      margin-bottom: 5px;
+    }
+    .mini-kpi-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      margin-bottom: 5px;
+    }
+    .mini-kpi {
+      background: #fff;
+      border: 1px solid #e1e8ef;
+      border-radius: 5px;
+      padding: 4px;
+    }
+    .mini-kpi b { display: block; font-size: 8.6pt; color: #0f4c81; }
+    .mini-pill {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 10px;
+      font-size: 6.3pt;
+      font-weight: 700;
+    }
+    .pill-ok { background: #e8f6ee; color: #1e8449; }
+    .pill-wait { background: #fef5e7; color: #d68910; }
+    .pill-err { background: #fdedec; color: #c0392b; }
+    .pill-blue { background: #eaf2f8; color: #0f4c81; }
+    .mini-btn {
+      background: #0f4c81;
+      color: #fff;
+      text-align: center;
+      padding: 4px;
+      border-radius: 5px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+    .mini-btn-sec {
+      background: #e67e22;
+      color: #fff;
+      text-align: center;
+      padding: 4px;
+      border-radius: 5px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+    .mini-input {
+      background: #fff;
+      border: 1px solid #cfd9e3;
+      border-radius: 4px;
+      padding: 3px 5px;
+      margin-bottom: 4px;
+      color: #5d6d7e;
+    }
+    .phone-caption {
+      text-align: center;
+      font-size: 7.8pt;
+      font-weight: 700;
+      color: #0f4c81;
+      margin-top: 4px;
+    }
+    .tickets-preview {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 8px 0 10px 0;
+      page-break-inside: avoid;
+    }
+    .tickets-preview img {
+      width: 100%;
+      border: 1px solid #cfd9e3;
+      border-radius: 6px;
+    }
+    .toc td { border: none; border-bottom: 1px dotted #cfd9e3; padding: 4px 6px; }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1 : PAGE DE GARDE -->
+  <section class="cover">
+    <div class="cover-header">
+      <p class="cover-univ">UNIVERSITÉ IBA DER THIAM DE THIÈS</p>
+      <p class="cover-ufr">UFR / SET — Département Informatique<br/>Licence 3 : Développement mobile — Année universitaire 2026–2027</p>
+    </div>
+
+    <div class="cover-body">
+      <div class="badge-exam">DOCUMENTATION TECHNIQUE &amp; MODÉLISATIONS UML / MERISE</div>
+      <div class="cover-title">FleetFuel UIDT</div>
+      <div class="cover-subtitle">Gestion d’une flotte de véhicules et des bons de carburant par OCR</div>
+      <p class="cover-desc">
+        Application mobile Android hors ligne développée en Flutter avec base locale SQLite, reconnaissance optique
+        de caractères sur appareil (Google ML Kit OCR), tableau de bord graphique (<code>fl_chart</code>) et
+        synchronisation sécurisée avec une API REST Node.js / Express protégée par jeton JWT.
+      </p>
+    </div>
+
+    <div class="cover-meta">
+      <table>
+        <tr><td class="label">Étudiant</td><td><strong>Babacar MAR</strong></td></tr>
+        <tr><td class="label">Mode de travail</td><td>Travail individuel (<strong>Monôme</strong> — 100 % réalisé par Babacar Mar)</td></tr>
+        <tr><td class="label">Enseignant encadrant</td><td>Fallou Ndiaye — Ingénieur logiciel (fallou.ndiaye95@univ-thies.sn)</td></tr>
+        <tr><td class="label">Option backend retenue</td><td><strong>Option B</strong> — API REST distante (Node.js + Express + SQLite + JWT)</td></tr>
+        <tr><td class="label">Dépôt GitHub</td><td><strong>https://github.com/Marb312/gestion_flotte_carburant</strong></td></tr>
+        <tr><td class="label">Version / Date</td><td>v1.0.0 — Décembre 2026 (remise avant le 20/01/2027)</td></tr>
+      </table>
+    </div>
+
+    <div class="cover-footer">
+      Spécifications techniques • Modélisations UML &amp; Merise • Schéma SQLite • OCR • Guide de déploiement Android
+    </div>
+  </section>
+
+  <!-- PAGE 2 : SOMMAIRE & SECTION 1 -->
+  <h1>Sommaire</h1>
+  <table class="toc">
+    <tr><td>1. Contexte, objectifs et justification des choix technologiques</td><td style="text-align:right;">p. 2</td></tr>
+    <tr><td>2. Modélisation fonctionnelle : Diagramme de Cas d’Utilisation (UML)</td><td style="text-align:right;">p. 3</td></tr>
+    <tr><td>3. Modélisation structurelle : Diagramme de Classes (UML)</td><td style="text-align:right;">p. 4</td></tr>
+    <tr><td>4. Modélisation des données : MCD / MLD &amp; Schéma SQLite</td><td style="text-align:right;">p. 5</td></tr>
+    <tr><td>5. Modélisation dynamique : Diagrammes de Séquence (UML)</td><td style="text-align:right;">p. 6</td></tr>
+    <tr><td>6. Modélisation comportementale : États-Transitions &amp; Déploiement</td><td style="text-align:right;">p. 7</td></tr>
+    <tr><td>7. Architecture logicielle, API REST, bibliothèques &amp; permissions Android</td><td style="text-align:right;">p. 8</td></tr>
+    <tr><td>8. Contrôles métier, RBAC et validation OCR sur les 3 tickets</td><td style="text-align:right;">p. 9</td></tr>
+    <tr><td>9. Aperçus des écrans clés &amp; tickets de test</td><td style="text-align:right;">p. 10</td></tr>
+    <tr><td>10. Guide d’installation, lancement, compilation APK signé &amp; sécurité</td><td style="text-align:right;">p. 11</td></tr>
+  </table>
+
+  <h1>1. Contexte, objectifs et choix technologiques</h1>
+  <p>
+    Une organisation exploite une flotte de véhicules (voitures, camionnettes, camions) conduite par plusieurs
+    chauffeurs. La saisie manuelle des tickets de carburant délivrés en station entraîne des oublis, des erreurs
+    et des fraudes (doublons, dépassement de capacité réservoir, incohérences de kilométrage).
+  </p>
+  <p>
+    <strong>FleetFuel UIDT</strong> digitalise ce processus via une application mobile Flutter Android : gestion CRUD
+    des stations-service, véhicules, conducteurs et affectations ; scan photo/galerie avec extraction OCR ; vérification
+    humaine assistée de contrôles métier ; validation/rejet par le gestionnaire ; et suivi analytique enrichi de
+    graphiques <code>fl_chart</code>.
+  </p>
+
+  <h2>1.1 Justification des choix technologiques</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:20%;">Couche</th>
+        <th style="width:28%;">Technologie retenue</th>
+        <th>Justification technique</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Application mobile</td>
+        <td><strong>Flutter 3.50 / Dart 3.14</strong><br/>(Android obligatoire)</td>
+        <td>Exigé par l’énoncé. Utilisation exclusive de <code>StatelessWidget</code> et <code>StatefulWidget</code> (<code>setState</code>) pour une organisation limpide et facile à soutenir.</td>
+      </tr>
+      <tr>
+        <td>Persistance locale</td>
+        <td><strong>SQLite (<code>sqflite</code>)</strong></td>
+        <td>Source de vérité hors ligne sur le téléphone (6 tables relationnelles), sans génération de code lourde.</td>
+      </tr>
+      <tr>
+        <td>Données externes</td>
+        <td><strong>Option B : API REST Node.js + Express + <code>node:sqlite</code></strong></td>
+        <td>Choix supérieur à Firebase pour un projet académique auto-hébergé : zéro dépendance cloud propriétaire, aucun fichier sensible (<code>google-services.json</code>) à publier, contrôle total du RBAC serveur et exécution immédiate (<code>npm start</code>).</td>
+      </tr>
+      <tr>
+        <td>Authentification</td>
+        <td><strong>JWT (<code>jsonwebtoken</code>) + <code>bcryptjs</code></strong></td>
+        <td>Jetons Bearer signés côté API + repli hors ligne vérifié par hash <code>SHA-256</code> salé dans SQLite mobile.</td>
+      </tr>
+      <tr>
+        <td>Scan &amp; OCR</td>
+        <td><strong><code>image_picker</code> + <code>google_mlkit_text_recognition</code></strong></td>
+        <td>OCR sur appareil (script latin) : rapide, gratuit et fonctionnel sans connexion Internet.</td>
+      </tr>
+      <tr>
+        <td>Graphiques (bonus)</td>
+        <td><strong><code>fl_chart</code></strong></td>
+        <td>Histogramme des dépenses mensuelles et camembert dynamique par station / type de carburant.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <strong>Choix Option B (API REST + JWT) vs Option A (Firebase) :</strong>
+    L’API REST Node.js garantit une reproductibilité intégrale en soutenance (URL modifiable depuis l’application vers
+    <code>10.0.2.2</code> sur émulateur, une IP Wi-Fi locale ou un VPS), sans exposer de clés privées sur GitHub.
+  </div>
+
+  <!-- PAGE 3 : DIAGRAMME DE CAS D'UTILISATION -->
+  <div class="page-break"></div>
+  <h1>2. Modélisation fonctionnelle : Diagramme de Cas d’Utilisation (UML)</h1>
+  <p>
+    Le système intègre <strong>4 rôles utilisateurs</strong> (<code>Conducteur</code>, <code>Gestionnaire</code>, ainsi
+    que les deux rôles bonus <code>Administrateur</code> et <code>Agent de station</code>) et interagit avec
+    <strong>2 systèmes externes</strong> : <code>Google ML Kit OCR</code> (local sur l’appareil) et le serveur
+    <code>API REST Node.js + JWT</code>.
+  </p>
+
+  <div class="diagram-box">
+    <svg width="680" height="345" viewBox="0 0 680 345" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="a1" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#0f4c81"/>
+        </marker>
+        <marker id="a2" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#e67e22"/>
+        </marker>
+        <marker id="a3" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#1e8449"/>
+        </marker>
+      </defs>
+
+      <rect x="135" y="10" width="405" height="325" rx="10" fill="#f7fafd" stroke="#0f4c81" stroke-width="2"/>
+      <text x="337" y="29" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f4c81">Système FleetFuel UIDT (Application Mobile Flutter)</text>
+
+      <!-- Conducteur -->
+      <circle cx="52" cy="52" r="10" fill="#eef5fc" stroke="#0f4c81" stroke-width="1.8"/>
+      <line x1="52" y1="62" x2="52" y2="84" stroke="#0f4c81" stroke-width="1.8"/>
+      <line x1="38" y1="70" x2="66" y2="70" stroke="#0f4c81" stroke-width="1.8"/>
+      <line x1="52" y1="84" x2="40" y2="98" stroke="#0f4c81" stroke-width="1.8"/>
+      <line x1="52" y1="84" x2="64" y2="98" stroke="#0f4c81" stroke-width="1.8"/>
+      <text x="52" y="112" text-anchor="middle" font-size="9" font-weight="bold" fill="#1b2631">Conducteur</text>
+
+      <!-- Agent station -->
+      <circle cx="52" cy="144" r="10" fill="#fef6ec" stroke="#e67e22" stroke-width="1.8"/>
+      <line x1="52" y1="154" x2="52" y2="174" stroke="#e67e22" stroke-width="1.8"/>
+      <line x1="38" y1="162" x2="66" y2="162" stroke="#e67e22" stroke-width="1.8"/>
+      <line x1="52" y1="174" x2="40" y2="186" stroke="#e67e22" stroke-width="1.8"/>
+      <line x1="52" y1="174" x2="64" y2="186" stroke="#e67e22" stroke-width="1.8"/>
+      <text x="52" y="199" text-anchor="middle" font-size="8.4" font-weight="bold" fill="#b95d0a">Agent station</text>
+
+      <!-- Gestionnaire -->
+      <circle cx="52" cy="230" r="10" fill="#e8f6ee" stroke="#1e8449" stroke-width="1.8"/>
+      <line x1="52" y1="240" x2="52" y2="258" stroke="#1e8449" stroke-width="1.8"/>
+      <line x1="38" y1="247" x2="66" y2="247" stroke="#1e8449" stroke-width="1.8"/>
+      <line x1="52" y1="258" x2="40" y2="270" stroke="#1e8449" stroke-width="1.8"/>
+      <line x1="52" y1="258" x2="64" y2="270" stroke="#1e8449" stroke-width="1.8"/>
+      <text x="52" y="282" text-anchor="middle" font-size="9" font-weight="bold" fill="#1e8449">Gestionnaire</text>
+
+      <!-- Admin -->
+      <rect x="10" y="299" width="88" height="24" rx="5" fill="#f4ecf7" stroke="#7d3c98" stroke-width="1.4"/>
+      <text x="54" y="315" text-anchor="middle" font-size="8.3" font-weight="bold" fill="#7d3c98">Admin (bonus)</text>
+      <line x1="52" y1="299" x2="52" y2="286" stroke="#7d3c98" stroke-width="1.3" stroke-dasharray="3,2"/>
+
+      <!-- Use cases -->
+      <ellipse cx="245" cy="56" rx="88" ry="16" fill="#fff" stroke="#0f4c81" stroke-width="1.4"/>
+      <text x="245" y="60" text-anchor="middle" font-size="8.4">S’authentifier / S’inscrire</text>
+
+      <ellipse cx="245" cy="96" rx="92" ry="16" fill="#fff" stroke="#0f4c81" stroke-width="1.4"/>
+      <text x="245" y="100" text-anchor="middle" font-size="8.3">Scanner un ticket (Caméra/Galerie)</text>
+
+      <ellipse cx="445" cy="76" rx="80" ry="15" fill="#fef6ec" stroke="#e67e22" stroke-width="1.4"/>
+      <text x="445" y="80" text-anchor="middle" font-size="8.2">Extraire champs (OCR)</text>
+
+      <ellipse cx="445" cy="118" rx="84" ry="16" fill="#fef6ec" stroke="#e67e22" stroke-width="1.4"/>
+      <text x="445" y="122" text-anchor="middle" font-size="8.1">Contrôles métier &amp; anti-doublon</text>
+
+      <ellipse cx="245" cy="144" rx="88" ry="16" fill="#fff" stroke="#0f4c81" stroke-width="1.4"/>
+      <text x="245" y="148" text-anchor="middle" font-size="8.4">Consulter / Filtrer les bons</text>
+
+      <ellipse cx="445" cy="166" rx="80" ry="15" fill="#e8f6ee" stroke="#1e8449" stroke-width="1.4"/>
+      <text x="445" y="170" text-anchor="middle" font-size="8.2">Valider / Rejeter un bon</text>
+
+      <ellipse cx="245" cy="192" rx="92" ry="16" fill="#fff" stroke="#0f4c81" stroke-width="1.4"/>
+      <text x="245" y="196" text-anchor="middle" font-size="8.3">Tableau de bord &amp; fl_chart</text>
+
+      <ellipse cx="245" cy="234" rx="94" ry="16" fill="#e8f6ee" stroke="#1e8449" stroke-width="1.4"/>
+      <text x="245" y="238" text-anchor="middle" font-size="8.1">CRUD Véhicules, Conducteurs, Aff.</text>
+
+      <ellipse cx="245" cy="274" rx="90" ry="16" fill="#e8f6ee" stroke="#1e8449" stroke-width="1.4"/>
+      <text x="245" y="278" text-anchor="middle" font-size="8.2">CRUD / Désactiver Stations</text>
+
+      <ellipse cx="445" cy="252" rx="82" ry="16" fill="#eaf2f8" stroke="#0f4c81" stroke-width="1.4"/>
+      <text x="445" y="256" text-anchor="middle" font-size="8.2">Synchroniser SQLite ↔ API</text>
+
+      <ellipse cx="445" cy="304" rx="80" ry="15" fill="#f4ecf7" stroke="#7d3c98" stroke-width="1.4"/>
+      <text x="445" y="308" text-anchor="middle" font-size="8.2">Consulter comptes API</text>
+
+      <!-- External Systems -->
+      <rect x="562" y="58" width="108" height="36" rx="6" fill="#fef6ec" stroke="#e67e22" stroke-width="1.6"/>
+      <text x="616" y="74" text-anchor="middle" font-size="8.4" font-weight="bold" fill="#b95d0a">&lt;&lt;système&gt;&gt;</text>
+      <text x="616" y="87" text-anchor="middle" font-size="8.4" fill="#1b2631">ML Kit OCR</text>
+
+      <rect x="562" y="226" width="108" height="44" rx="6" fill="#eef5fc" stroke="#0f4c81" stroke-width="1.6"/>
+      <text x="616" y="244" text-anchor="middle" font-size="8.4" font-weight="bold" fill="#0f4c81">&lt;&lt;système&gt;&gt;</text>
+      <text x="616" y="258" text-anchor="middle" font-size="8.3" fill="#1b2631">API REST + JWT</text>
+
+      <!-- Links -->
+      <line x1="72" y1="68" x2="157" y2="56" stroke="#0f4c81" stroke-width="1.1"/>
+      <line x1="72" y1="74" x2="153" y2="96" stroke="#0f4c81" stroke-width="1.1"/>
+      <line x1="72" y1="80" x2="157" y2="144" stroke="#0f4c81" stroke-width="1.1"/>
+      <line x1="72" y1="84" x2="153" y2="192" stroke="#0f4c81" stroke-width="1.1"/>
+
+      <line x1="72" y1="160" x2="153" y2="96" stroke="#e67e22" stroke-width="1.1"/>
+      <line x1="72" y1="164" x2="157" y2="144" stroke="#e67e22" stroke-width="1.1"/>
+
+      <line x1="72" y1="244" x2="151" y2="234" stroke="#1e8449" stroke-width="1.2"/>
+      <line x1="72" y1="250" x2="155" y2="274" stroke="#1e8449" stroke-width="1.2"/>
+      <line x1="72" y1="238" x2="153" y2="192" stroke="#1e8449" stroke-width="1.1"/>
+      <line x1="72" y1="240" x2="365" y2="166" stroke="#1e8449" stroke-width="1.1"/>
+      <line x1="98" y1="310" x2="365" y2="304" stroke="#7d3c98" stroke-width="1.2"/>
+
+      <!-- include / extend -->
+      <line x1="337" y1="90" x2="365" y2="78" stroke="#e67e22" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#a2)"/>
+      <line x1="337" y1="102" x2="361" y2="115" stroke="#e67e22" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#a2)"/>
+      <line x1="333" y1="149" x2="365" y2="162" stroke="#1e8449" stroke-width="1.1" stroke-dasharray="3,2" marker-end="url(#a3)"/>
+
+      <!-- External -->
+      <line x1="525" y1="76" x2="562" y2="76" stroke="#e67e22" stroke-width="1.3" marker-end="url(#a2)"/>
+      <line x1="527" y1="252" x2="562" y2="250" stroke="#0f4c81" stroke-width="1.3" marker-end="url(#a1)"/>
+      <line x1="525" y1="304" x2="562" y2="262" stroke="#7d3c98" stroke-width="1.1" marker-end="url(#a1)"/>
+    </svg>
+    <div class="caption">Figure 1 — Diagramme de cas d’utilisation complet de FleetFuel UIDT (relations &lt;&lt;include&gt;&gt; / &lt;&lt;extend&gt;&gt; en pointillés).</div>
+  </div>
+
+  <h2>2.1 Description synthétique des acteurs</h2>
+  <ul>
+    <li><strong>Conducteur :</strong> scanne ses tickets de carburant (caméra/galerie), vérifie les champs OCR, consulte uniquement ses propres bons, consulte son tableau de bord personnel et la liste des véhicules en lecture seule.</li>
+    <li><strong>Gestionnaire :</strong> dispose d’une vue globale de la flotte, gère en CRUD les stations (dont désactivation), véhicules, conducteurs et affectations, et valide ou rejette les bons avec motif.</li>
+    <li><strong>Administrateur <em>(rôle bonus)</em> :</strong> hérite des droits du Gestionnaire et peut consulter l’ensemble des comptes utilisateurs sur l’API REST (<code>GET /api/auth/users</code>).</li>
+    <li><strong>Agent de station <em>(rôle bonus)</em> :</strong> consulte les stations-service et peut scanner/enregistrer et suivre les bons de carburant délivrés.</li>
+  </ul>
+
+  <!-- PAGE 4 : DIAGRAMME DE CLASSES -->
+  <div class="page-break"></div>
+  <h1>3. Modélisation structurelle : Diagramme de Classes (UML)</h1>
+  <p>
+    Le cœur métier repose sur <strong>6 classes modèles immuables</strong> (<code>lib/models/</code>) capables de se
+    sérialiser vers SQLite (<code>toMap/fromMap</code>) et vers l’API REST (<code>toSyncJson/fromApiJson</code>),
+    complétées par une couche de <strong>7 services métier</strong> (<code>lib/services/</code> et <code>lib/database/</code>).
+  </p>
+
+  <div class="diagram-box">
+    <svg width="680" height="400" viewBox="0 0 680 400" xmlns="http://www.w3.org/2000/svg">
+      <!-- UserModel -->
+      <rect x="10" y="10" width="185" height="132" rx="4" fill="#fff" stroke="#0f4c81" stroke-width="1.5"/>
+      <rect x="10" y="10" width="185" height="20" fill="#0f4c81"/>
+      <text x="102" y="24" text-anchor="middle" font-size="9" font-weight="bold" fill="#fff">UserModel</text>
+      <text x="16" y="42" font-size="7.5">+ id : int?</text>
+      <text x="16" y="53" font-size="7.5">+ nom, prenom, email : String</text>
+      <text x="16" y="64" font-size="7.5">+ adresse, telephone : String</text>
+      <text x="16" y="75" font-size="7.5">+ role : String</text>
+      <text x="16" y="86" font-size="7.5">+ uidDistant, passwordHash : String?</text>
+      <text x="16" y="97" font-size="7.5">+ conducteurId : int?</text>
+      <line x1="10" y1="104" x2="195" y2="104" stroke="#cfd9e3"/>
+      <text x="16" y="116" font-size="7.4" fill="#0f4c81">+ isGestionnaireOuAdmin : bool</text>
+      <text x="16" y="128" font-size="7.4" fill="#0f4c81">+ toMap() / fromApiJson()</text>
+
+      <!-- ConducteurModel -->
+      <rect x="245" y="10" width="185" height="114" rx="4" fill="#fff" stroke="#0f4c81" stroke-width="1.5"/>
+      <rect x="245" y="10" width="185" height="20" fill="#0f4c81"/>
+      <text x="337" y="24" text-anchor="middle" font-size="9" font-weight="bold" fill="#fff">ConducteurModel</text>
+      <text x="251" y="42" font-size="7.5">+ id : int?</text>
+      <text x="251" y="53" font-size="7.5">+ nom, prenom : String</text>
+      <text x="251" y="64" font-size="7.5">+ telephone, email : String</text>
+      <text x="251" y="75" font-size="7.5">+ numeroPermis : String</text>
+      <line x1="245" y1="84" x2="430" y2="84" stroke="#cfd9e3"/>
+      <text x="251" y="97" font-size="7.4" fill="#0f4c81">+ nomComplet : String</text>
+      <text x="251" y="109" font-size="7.4" fill="#0f4c81">+ toMap() / fromMap()</text>
+
+      <!-- VehiculeModel -->
+      <rect x="480" y="10" width="190" height="136" rx="4" fill="#fff" stroke="#0f4c81" stroke-width="1.5"/>
+      <rect x="480" y="10" width="190" height="20" fill="#0f4c81"/>
+      <text x="575" y="24" text-anchor="middle" font-size="9" font-weight="bold" fill="#fff">VehiculeModel</text>
+      <text x="486" y="42" font-size="7.5">+ id : int?</text>
+      <text x="486" y="53" font-size="7.5">+ immatriculation : String (UK)</text>
+      <text x="486" y="64" font-size="7.5">+ marqueModele, type : String</text>
+      <text x="486" y="75" font-size="7.5">+ carburant : String</text>
+      <text x="486" y="86" font-size="7.5">+ capaciteReservoir : double</text>
+      <text x="486" y="97" font-size="7.5">+ kilometrage : int</text>
+      <text x="486" y="108" font-size="7.5">+ etat : String | conducteurId : int?</text>
+      <line x1="480" y1="116" x2="670" y2="116" stroke="#cfd9e3"/>
+      <text x="486" y="129" font-size="7.4" fill="#0f4c81">+ typeLabel / etatLabel / toMap()</text>
+
+      <!-- StationModel -->
+      <rect x="10" y="198" width="185" height="118" rx="4" fill="#fff" stroke="#0f4c81" stroke-width="1.5"/>
+      <rect x="10" y="198" width="185" height="20" fill="#0f4c81"/>
+      <text x="102" y="212" text-anchor="middle" font-size="9" font-weight="bold" fill="#fff">StationModel</text>
+      <text x="16" y="230" font-size="7.5">+ id : int?</text>
+      <text x="16" y="241" font-size="7.5">+ nom, ville, adresse : String</text>
+      <text x="16" y="252" font-size="7.5">+ carburants, contact : String</text>
+      <text x="16" y="263" font-size="7.5">+ actif : bool</text>
+      <line x1="10" y1="272" x2="195" y2="272" stroke="#cfd9e3"/>
+      <text x="16" y="286" font-size="7.4" fill="#0f4c81">+ toMap() / fromMap()</text>
+      <text x="16" y="298" font-size="7.4" fill="#0f4c81">+ copyWith()</text>
+
+      <!-- BonCarburantModel -->
+      <rect x="235" y="178" width="205" height="176" rx="4" fill="#fff" stroke="#e67e22" stroke-width="1.8"/>
+      <rect x="235" y="178" width="205" height="20" fill="#e67e22"/>
+      <text x="337" y="192" text-anchor="middle" font-size="9" font-weight="bold" fill="#fff">BonCarburantModel</text>
+      <text x="241" y="210" font-size="7.5">+ id : int? | numeroBon : String (UK)</text>
+      <text x="241" y="221" font-size="7.5">+ dateHeure, typeCarburant : String</text>
+      <text x="241" y="232" font-size="7.5">+ vehiculeId, conducteurId, stationId : int</text>
+      <text x="241" y="243" font-size="7.5">+ litres, prixUnitaire, montant : double</text>
+      <text x="241" y="254" font-size="7.5">+ kilometrage : int</text>
+      <text x="241" y="265" font-size="7.5">+ statut : cree|en_attente|valide|rejete</text>
+      <text x="241" y="276" font-size="7.5">+ motifRejet, cheminImage : String</text>
+      <text x="241" y="287" font-size="7.5">+ statutSync : local|synchronise|erreur</text>
+      <line x1="235" y1="295" x2="440" y2="295" stroke="#f5cba7"/>
+      <text x="241" y="309" font-size="7.4" fill="#b95d0a">+ statutLabel / syncLabel</text>
+      <text x="241" y="321" font-size="7.4" fill="#b95d0a">+ toMap() / toSyncJson() / fromMap()</text>
+
+      <!-- AffectationModel -->
+      <rect x="480" y="198" width="190" height="118" rx="4" fill="#fff" stroke="#1e8449" stroke-width="1.6"/>
+      <rect x="480" y="198" width="190" height="20" fill="#1e8449"/>
+      <text x="575" y="212" text-anchor="middle" font-size="9" font-weight="bold" fill="#fff">AffectationModel</text>
+      <text x="486" y="230" font-size="7.5">+ id : int?</text>
+      <text x="486" y="241" font-size="7.5">+ vehiculeId, conducteurId : int</text>
+      <text x="486" y="252" font-size="7.5">+ dateDebut : String</text>
+      <text x="486" y="263" font-size="7.5">+ dateFin : String? | notes : String</text>
+      <line x1="480" y1="272" x2="670" y2="272" stroke="#abebc6"/>
+      <text x="486" y="286" font-size="7.4" fill="#1e8449">+ estActive : bool</text>
+      <text x="486" y="298" font-size="7.4" fill="#1e8449">+ toMap() / fromMap()</text>
+
+      <!-- Associations & multiplicities -->
+      <line x1="195" y1="62" x2="245" y2="62" stroke="#0f4c81" stroke-width="1.3"/>
+      <text x="200" y="57" font-size="7.2">0..1</text><text x="228" y="57" font-size="7.2">0..1</text>
+
+      <line x1="430" y1="62" x2="480" y2="62" stroke="#0f4c81" stroke-width="1.3"/>
+      <text x="434" y="57" font-size="7.2">0..1</text><text x="462" y="57" font-size="7.2">0..*</text>
+
+      <line x1="575" y1="146" x2="575" y2="198" stroke="#1e8449" stroke-width="1.4"/>
+      <text x="580" y="160" font-size="7.2">1</text><text x="580" y="192" font-size="7.2">0..*</text>
+
+      <line x1="390" y1="124" x2="480" y2="225" stroke="#1e8449" stroke-width="1.2" stroke-dasharray="3,2"/>
+      <text x="400" y="140" font-size="7.2">1</text><text x="462" y="218" font-size="7.2">0..*</text>
+
+      <line x1="337" y1="124" x2="337" y2="178" stroke="#e67e22" stroke-width="1.4"/>
+      <text x="342" y="138" font-size="7.2">1</text><text x="342" y="172" font-size="7.2">0..*</text>
+
+      <line x1="195" y1="256" x2="235" y2="256" stroke="#e67e22" stroke-width="1.4"/>
+      <text x="200" y="250" font-size="7.2">1</text><text x="218" y="250" font-size="7.2">0..*</text>
+
+      <line x1="440" y1="205" x2="480" y2="120" stroke="#e67e22" stroke-width="1.4"/>
+      <text x="442" y="195" font-size="7.2">0..*</text><text x="466" y="134" font-size="7.2">1</text>
+
+      <!-- Services bar -->
+      <rect x="10" y="368" width="660" height="25" rx="4" fill="#eef5fc" stroke="#0f4c81" stroke-width="1.2"/>
+      <text x="340" y="384" text-anchor="middle" font-size="8.1" font-weight="bold" fill="#0f4c81">
+        Couche Services : DatabaseHelper • ApiService • AuthService • OcrService / TicketOcrParser • ValidationService • SyncService • StatsService
+      </text>
+    </svg>
+    <div class="caption">Figure 2 — Diagramme de classes UML du domaine métier et couche services applicatifs.</div>
+  </div>
+
+  <h2>3.1 Rôles des classes de la couche Services</h2>
+  <table>
+    <thead><tr><th style="width:24%;">Classe</th><th>Responsabilités principales</th></tr></thead>
+    <tbody>
+      <tr><td><code>DatabaseHelper</code></td><td>Singleton SQLite (`sqflite`) : création des 6 tables, seed initial, CRUD complet, recherche filtrée et contrôle <code>bonExisteDeja()</code>.</td></tr>
+      <tr><td><code>ApiService</code></td><td>Client HTTP centralisé : gestion de l’URL configurable, en-tête <code>Bearer JWT</code>, <code>ping()</code>, timeout 5 s et capture uniforme de <code>ClientException</code> / <code>SocketException</code>.</td></tr>
+      <tr><td><code>AuthService</code></td><td>Login/Register hybride (API REST JWT + repli SQLite SHA-256 salé), restauration de session persistée (<code>SharedPreferences</code>) et déconnexion.</td></tr>
+      <tr><td><code>OcrService</code> / <code>TicketOcrParser</code></td><td>Exécute ML Kit (<code>TextRecognitionScript.latin</code>) sur l’image puis extrait les 10 champs par expressions régulières testées unitairement.</td></tr>
+      <tr><td><code>ValidationService</code></td><td>Contrôles métier : cohérence <code>montant ≈ litres × PU</code> (2 % / 50 FCFA), <code>litres ≤ capacite_reservoir</code>, <code>kilometrage &gt; precedent</code> et format email.</td></tr>
+      <tr><td><code>SyncService</code></td><td>Synchronisation bidirectionnelle <code>PUSH</code> (envoi des bons locaux) puis <code>PULL</code> (mise à jour des stations et statuts validé/rejeté).</td></tr>
+      <tr><td><code>StatsService</code></td><td>Agrégation des KPI du tableau de bord, calcul de la consommation moyenne (<code>L/100 km</code>) et séries pour <code>fl_chart</code>.</td></tr>
+    </tbody>
+  </table>
+
+  <!-- PAGE 5 : MCD / MLD SQLITE -->
+  <div class="page-break"></div>
+  <h1>4. Modélisation des données : MCD / MLD &amp; Schéma SQLite</h1>
+  <p>
+    La base locale <code>fleet_fuel_uidt.db</code> (<code>PRAGMA foreign_keys = ON</code>) reprend le schéma proposé
+    dans l’énoncé et y ajoute la table <strong><code>affectations</code></strong> afin de conserver l’historique daté
+    des conducteurs affectés à chaque véhicule (exigé en section 3.3).
+  </p>
+
+  <div class="diagram-box">
+    <svg width="670" height="232" viewBox="0 0 670 232" xmlns="http://www.w3.org/2000/svg">
+      <!-- users -->
+      <rect x="10" y="10" width="180" height="82" rx="6" fill="#fff" stroke="#0f4c81" stroke-width="1.5"/>
+      <rect x="10" y="10" width="180" height="20" rx="5" fill="#0f4c81"/>
+      <text x="100" y="24" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#fff">users</text>
+      <text x="18" y="42" font-size="7.5">PK id, email (UNIQUE), role</text>
+      <text x="18" y="54" font-size="7.5">nom, prenom, adresse, telephone</text>
+      <text x="18" y="66" font-size="7.5">password_hash (SHA-256 salé)</text>
+      <text x="18" y="78" font-size="7.5" fill="#5d6d7e">uid_distant, FK conducteur_id</text>
+
+      <!-- stations -->
+      <rect x="10" y="128" width="180" height="80" rx="6" fill="#fff" stroke="#0f4c81" stroke-width="1.5"/>
+      <rect x="10" y="128" width="180" height="20" rx="5" fill="#0f4c81"/>
+      <text x="100" y="142" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#fff">stations</text>
+      <text x="18" y="160" font-size="7.5">PK id, nom, ville, adresse</text>
+      <text x="18" y="172" font-size="7.5">carburants, contact</text>
+      <text x="18" y="184" font-size="7.5">actif (1/0)</text>
+
+      <!-- conducteurs -->
+      <rect x="240" y="10" width="180" height="78" rx="6" fill="#fff" stroke="#0f4c81" stroke-width="1.5"/>
+      <rect x="240" y="10" width="180" height="20" rx="5" fill="#0f4c81"/>
+      <text x="330" y="24" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#fff">conducteurs</text>
+      <text x="248" y="42" font-size="7.5">PK id, nom, prenom</text>
+      <text x="248" y="54" font-size="7.5">telephone, email</text>
+      <text x="248" y="66" font-size="7.5">numero_permis</text>
+
+      <!-- vehicules -->
+      <rect x="470" y="10" width="188" height="90" rx="6" fill="#fff" stroke="#0f4c81" stroke-width="1.5"/>
+      <rect x="470" y="10" width="188" height="20" rx="5" fill="#0f4c81"/>
+      <text x="564" y="24" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#fff">vehicules</text>
+      <text x="478" y="42" font-size="7.5">PK id, immatriculation (UNIQUE)</text>
+      <text x="478" y="54" font-size="7.5">marque_modele, type, carburant</text>
+      <text x="478" y="66" font-size="7.5">capacite_reservoir, kilometrage</text>
+      <text x="478" y="78" font-size="7.5">etat (actif/maintenance/immobilise)</text>
+      <text x="478" y="90" font-size="7.5" fill="#5d6d7e">FK conducteur_id (SET NULL)</text>
+
+      <!-- affectations -->
+      <rect x="470" y="128" width="188" height="80" rx="6" fill="#fff" stroke="#1e8449" stroke-width="1.6"/>
+      <rect x="470" y="128" width="188" height="20" rx="5" fill="#1e8449"/>
+      <text x="564" y="142" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#fff">affectations (ajoutée)</text>
+      <text x="478" y="160" font-size="7.5">PK id</text>
+      <text x="478" y="172" font-size="7.5">FK vehicule_id (CASCADE)</text>
+      <text x="478" y="184" font-size="7.5">FK conducteur_id (CASCADE)</text>
+      <text x="478" y="196" font-size="7.5">date_debut, date_fin, notes</text>
+
+      <!-- bons_carburant -->
+      <rect x="235" y="114" width="195" height="108" rx="6" fill="#fff" stroke="#e67e22" stroke-width="2"/>
+      <rect x="235" y="114" width="195" height="20" rx="5" fill="#e67e22"/>
+      <text x="332" y="128" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#fff">bons_carburant</text>
+      <text x="243" y="146" font-size="7.5">PK id, numero_bon (UNIQUE)</text>
+      <text x="243" y="158" font-size="7.5">date_heure, type_carburant</text>
+      <text x="243" y="170" font-size="7.5">FK vehicule_id, conducteur_id, station_id</text>
+      <text x="243" y="182" font-size="7.5">litres, prix_unitaire, montant, kilometrage</text>
+      <text x="243" y="194" font-size="7.5">statut (cree/en_attente/valide/rejete)</text>
+      <text x="243" y="206" font-size="7.5" fill="#5d6d7e">motif_rejet, chemin_image, statut_sync</text>
+
+      <!-- Relations -->
+      <line x1="190" y1="50" x2="240" y2="50" stroke="#5d6d7e" stroke-width="1.2" stroke-dasharray="3,2"/>
+      <line x1="420" y1="45" x2="470" y2="45" stroke="#0f4c81" stroke-width="1.4"/>
+      <line x1="190" y1="168" x2="235" y2="168" stroke="#e67e22" stroke-width="1.4"/>
+      <line x1="330" y1="88" x2="330" y2="114" stroke="#e67e22" stroke-width="1.4"/>
+      <line x1="430" y1="150" x2="470" y2="75" stroke="#e67e22" stroke-width="1.4"/>
+      <line x1="564" y1="100" x2="564" y2="128" stroke="#1e8449" stroke-width="1.4"/>
+      <line x1="420" y1="74" x2="470" y2="168" stroke="#1e8449" stroke-width="1.2" stroke-dasharray="3,2"/>
+    </svg>
+    <div class="caption">Figure 3 — Modèle Conceptuel / Logique de Données (6 tables SQLite reliées par clés étrangères).</div>
+  </div>
+
+  <h2>4.1 Modèle Logique de Données (MLD) et justification des adaptations</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:16%;">Table</th>
+        <th style="width:12%;">Clé (PK)</th>
+        <th style="width:30%;">Clés étrangères &amp; ON DELETE</th>
+        <th>Attributs &amp; contraintes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>users</code></td><td><code>id</code></td><td><code>conducteur_id</code> (optionnel)</td><td><code>nom, prenom, adresse, telephone, email [UNIQUE], password_hash, role, uid_distant</code></td></tr>
+      <tr><td><code>stations</code></td><td><code>id</code></td><td>—</td><td><code>nom, ville, adresse, carburants, contact, actif [0/1]</code></td></tr>
+      <tr><td><code>conducteurs</code></td><td><code>id</code></td><td>—</td><td><code>nom, prenom, telephone, email, numero_permis</code></td></tr>
+      <tr><td><code>vehicules</code></td><td><code>id</code></td><td><code>conducteur_id → conducteurs(id) SET NULL</code></td><td><code>immatriculation [UNIQUE], marque_modele, type, carburant, capacite_reservoir, kilometrage, etat</code></td></tr>
+      <tr><td><code>affectations</code></td><td><code>id</code></td><td><code>vehicule_id, conducteur_id CASCADE</code></td><td><code>date_debut, date_fin [NULL si en cours], notes</code></td></tr>
+      <tr><td><code>bons_carburant</code></td><td><code>id</code></td><td><code>vehicule_id, conducteur_id, station_id RESTRICT</code></td><td><code>numero_bon [UNIQUE], date_heure, type_carburant, litres, prix_unitaire, montant, kilometrage, statut, motif_rejet, chemin_image, statut_sync</code></td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li><strong>Table <code>affectations</code> :</strong> ajoutée pour tracer l’historique complet des affectations conducteur ↔ véhicule lors de chaque réaffectation.</li>
+    <li><strong><code>password_hash</code> &amp; <code>motif_rejet</code> :</strong> sécurisent la connexion hors ligne (SHA-256 salé) et tracent le motif d’un rejet gestionnaire.</li>
+    <li><strong>Données pré-chargées :</strong> les 5 stations imposées (Oasis Thiès, Horizon Mbour, Teranga Rufisque, Sahel Diamniadio, Baobab Kaolack), 3 conducteurs, 4 véhicules, 4 comptes (1 par rôle) et 6 bons historiques (hors <code>BC-2026-0142/0157/0163</code>).</li>
+  </ul>
+
+  <!-- PAGE 6 : DIAGRAMMES DE SÉQUENCE -->
+  <div class="page-break"></div>
+  <h1>5. Modélisation dynamique : Diagrammes de Séquence (UML)</h1>
+
+  <h2>5.1 Séquence — Scan OCR, contrôles métier, anti-doublon et enregistrement hors ligne</h2>
+  <div class="diagram-box">
+    <svg width="680" height="290" viewBox="0 0 680 290" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="8" width="84" height="24" rx="4" fill="#0f4c81"/><text x="52" y="24" text-anchor="middle" font-size="8.2" font-weight="bold" fill="#fff">Conducteur</text>
+      <rect x="116" y="8" width="94" height="24" rx="4" fill="#0f4c81"/><text x="163" y="24" text-anchor="middle" font-size="8.2" font-weight="bold" fill="#fff">ScanTicketUI</text>
+      <rect x="232" y="8" width="96" height="24" rx="4" fill="#e67e22"/><text x="280" y="24" text-anchor="middle" font-size="8.2" font-weight="bold" fill="#fff">OcrService/MLKit</text>
+      <rect x="350" y="8" width="94" height="24" rx="4" fill="#0f4c81"/><text x="397" y="24" text-anchor="middle" font-size="8.2" font-weight="bold" fill="#fff">BonFormUI</text>
+      <rect x="466" y="8" width="92" height="24" rx="4" fill="#1e8449"/><text x="512" y="24" text-anchor="middle" font-size="8.2" font-weight="bold" fill="#fff">SQLiteHelper</text>
+      <rect x="580" y="8" width="90" height="24" rx="4" fill="#2980b9"/><text x="625" y="24" text-anchor="middle" font-size="8.2" font-weight="bold" fill="#fff">SyncService</text>
+
+      <line x1="52" y1="32" x2="52" y2="280" stroke="#95a5a6" stroke-dasharray="4,3"/>
+      <line x1="163" y1="32" x2="163" y2="280" stroke="#95a5a6" stroke-dasharray="4,3"/>
+      <line x1="280" y1="32" x2="280" y2="280" stroke="#95a5a6" stroke-dasharray="4,3"/>
+      <line x1="397" y1="32" x2="397" y2="280" stroke="#95a5a6" stroke-dasharray="4,3"/>
+      <line x1="512" y1="32" x2="512" y2="280" stroke="#95a5a6" stroke-dasharray="4,3"/>
+      <line x1="625" y1="32" x2="625" y2="280" stroke="#95a5a6" stroke-dasharray="4,3"/>
+
+      <line x1="52" y1="52" x2="161" y2="52" stroke="#0f4c81" stroke-width="1.3" marker-end="url(#a1)"/>
+      <text x="106" y="47" text-anchor="middle" font-size="7.5">1. Caméra / Galerie</text>
+
+      <line x1="163" y1="76" x2="278" y2="76" stroke="#0f4c81" stroke-width="1.3" marker-end="url(#a1)"/>
+      <text x="220" y="71" text-anchor="middle" font-size="7.5">2. scanImage(path) + parse()</text>
+
+      <line x1="280" y1="100" x2="165" y2="100" stroke="#1e8449" stroke-width="1.3" stroke-dasharray="4,2" marker-end="url(#a3)"/>
+      <text x="222" y="95" text-anchor="middle" font-size="7.5" fill="#1e8449">3. TicketOcrData (10 champs)</text>
+
+      <line x1="163" y1="124" x2="395" y2="124" stroke="#0f4c81" stroke-width="1.3" marker-end="url(#a1)"/>
+      <text x="280" y="119" text-anchor="middle" font-size="7.5">4. Ouvre formulaire pré-rempli + image persistée</text>
+
+      <line x1="52" y1="148" x2="395" y2="148" stroke="#0f4c81" stroke-width="1.3" marker-end="url(#a1)"/>
+      <text x="220" y="143" text-anchor="middle" font-size="7.5">5. Vérifie / corrige et soumet le bon</text>
+
+      <rect x="328" y="160" width="138" height="22" rx="4" fill="#fef6ec" stroke="#e67e22"/>
+      <text x="397" y="174" text-anchor="middle" font-size="7.3" font-weight="bold" fill="#b95d0a">6. ValidationService (L×PU, L≤cap, km&gt;préc)</text>
+
+      <line x1="397" y1="200" x2="510" y2="200" stroke="#0f4c81" stroke-width="1.3" marker-end="url(#a1)"/>
+      <text x="453" y="195" text-anchor="middle" font-size="7.4">7. insertBon() + bonExisteDeja()</text>
+
+      <line x1="512" y1="224" x2="399" y2="224" stroke="#1e8449" stroke-width="1.3" stroke-dasharray="4,2" marker-end="url(#a3)"/>
+      <text x="456" y="219" text-anchor="middle" font-size="7.4" fill="#1e8449">8. Enregistré (statut_sync = 'local')</text>
+
+      <line x1="397" y1="248" x2="623" y2="248" stroke="#2980b9" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#a1)"/>
+      <text x="510" y="243" text-anchor="middle" font-size="7.4" fill="#2980b9">9. synchronize() asynchrone si connecté</text>
+
+      <line x1="397" y1="270" x2="54" y2="270" stroke="#1e8449" stroke-width="1.3" stroke-dasharray="4,2" marker-end="url(#a3)"/>
+      <text x="225" y="265" text-anchor="middle" font-size="7.5" fill="#1e8449">10. Confirmation et mise à jour du tableau de bord</text>
+    </svg>
+    <div class="caption">Figure 4 — Diagramme de séquence du scan OCR et de l’enregistrement hors ligne d’un bon de carburant.</div>
+  </div>
+
+  <h2>5.2 Séquence — Authentification hybride (JWT + Repli SQLite) &amp; Synchronisation PUSH / PULL</h2>
+  <div class="diagram-box">
+    <svg width="680" height="238" viewBox="0 0 680 238" xmlns="http://www.w3.org/2000/svg">
+      <rect x="14" y="8" width="90" height="24" rx="4" fill="#0f4c81"/><text x="59" y="24" text-anchor="middle" font-size="8.2" font-weight="bold" fill="#fff">Utilisateur</text>
+      <rect x="148" y="8" width="110" height="24" rx="4" fill="#0f4c81"/><text x="203" y="24" text-anchor="middle" font-size="8.2" font-weight="bold" fill="#fff">Auth / SyncService</text>
+      <rect x="330" y="8" width="115" height="24" rx="4" fill="#1e8449"/><text x="387" y="24" text-anchor="middle" font-size="8.2" font-weight="bold" fill="#fff">SQLite Mobile</text>
+      <rect x="520" y="8" width="142" height="24" rx="4" fill="#e67e22"/><text x="591" y="24" text-anchor="middle" font-size="8.2" font-weight="bold" fill="#fff">API REST Node.js + JWT</text>
+
+      <line x1="59" y1="32" x2="59" y2="230" stroke="#95a5a6" stroke-dasharray="4,3"/>
+      <line x1="203" y1="32" x2="203" y2="230" stroke="#95a5a6" stroke-dasharray="4,3"/>
+      <line x1="387" y1="32" x2="387" y2="230" stroke="#95a5a6" stroke-dasharray="4,3"/>
+      <line x1="591" y1="32" x2="591" y2="230" stroke="#95a5a6" stroke-dasharray="4,3"/>
+
+      <line x1="59" y1="52" x2="201" y2="52" stroke="#0f4c81" stroke-width="1.3" marker-end="url(#a1)"/>
+      <text x="130" y="47" text-anchor="middle" font-size="7.4">1. login(email, password)</text>
+
+      <line x1="203" y1="72" x2="589" y2="72" stroke="#0f4c81" stroke-width="1.3" marker-end="url(#a1)"/>
+      <text x="395" y="67" text-anchor="middle" font-size="7.4">2. POST /api/auth/login (timeout 5s)</text>
+
+      <rect x="172" y="82" width="465" height="44" rx="5" fill="#f8fafc" stroke="#cfd9e3"/>
+      <text x="180" y="97" font-size="7.2" font-weight="bold" fill="#1e8449">[Si API OK] → Retourne JWT + sauvegarde utilisateur &amp; hash SHA-256 dans SQLite</text>
+      <text x="180" y="113" font-size="7.2" font-weight="bold" fill="#b95d0a">[Si API injoignable] → Vérifie hash SHA-256 local (session hors ligne active)</text>
+
+      <line x1="203" y1="148" x2="385" y2="148" stroke="#0f4c81" stroke-width="1.3" marker-end="url(#a1)"/>
+      <text x="294" y="143" text-anchor="middle" font-size="7.4">3. getPendingSyncBons()</text>
+
+      <line x1="203" y1="174" x2="589" y2="174" stroke="#0f4c81" stroke-width="1.3" marker-end="url(#a1)"/>
+      <text x="395" y="169" text-anchor="middle" font-size="7.4">4. POST /api/sync/push (Bearer JWT) → { synced, skipped, errors }</text>
+
+      <line x1="203" y1="200" x2="589" y2="200" stroke="#0f4c81" stroke-width="1.3" marker-end="url(#a1)"/>
+      <text x="395" y="195" text-anchor="middle" font-size="7.4">5. GET /api/sync/pull → Nouvelles stations &amp; statuts validé/rejeté</text>
+
+      <line x1="203" y1="222" x2="385" y2="222" stroke="#1e8449" stroke-width="1.3" marker-end="url(#a3)"/>
+      <text x="294" y="217" text-anchor="middle" font-size="7.4" fill="#1e8449">6. Marque statut_sync = 'synchronise'</text>
+    </svg>
+    <div class="caption">Figure 5 — Diagramme de séquence de l’authentification hybride et de la synchronisation bidirectionnelle.</div>
+  </div>
+
+  <!-- PAGE 7 : ÉTATS-TRANSITIONS & DÉPLOIEMENT -->
+  <div class="page-break"></div>
+  <h1>6. Modélisation comportementale : États-Transitions &amp; Déploiement</h1>
+
+  <h2>6.1 Automates à états : Bon de carburant, Synchronisation et Véhicule</h2>
+  <div class="diagram-box">
+    <svg width="680" height="255" viewBox="0 0 680 255" xmlns="http://www.w3.org/2000/svg">
+      <!-- A. Bon métier -->
+      <text x="14" y="16" font-size="8.8" font-weight="bold" fill="#0f4c81">A. Cycle de vie métier d’un bon de carburant :</text>
+      <circle cx="32" cy="54" r="7" fill="#1b2631"/>
+      <rect x="74" y="39" width="84" height="30" rx="9" fill="#eaf2f8" stroke="#2980b9" stroke-width="1.5"/>
+      <text x="116" y="58" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#2980b9">Créé</text>
+
+      <rect x="218" y="39" width="122" height="30" rx="9" fill="#fef5e7" stroke="#d68910" stroke-width="1.6"/>
+      <text x="279" y="58" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#b9770e">En attente</text>
+
+      <rect x="424" y="18" width="104" height="28" rx="9" fill="#e8f6ee" stroke="#1e8449" stroke-width="1.6"/>
+      <text x="476" y="36" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#1e8449">Validé</text>
+
+      <rect x="424" y="64" width="104" height="28" rx="9" fill="#fdedec" stroke="#c0392b" stroke-width="1.6"/>
+      <text x="476" y="82" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#c0392b">Rejeté</text>
+
+      <circle cx="585" cy="32" r="8" fill="#fff" stroke="#1b2631" stroke-width="1.7"/>
+      <circle cx="585" cy="32" r="4.5" fill="#1b2631"/>
+
+      <line x1="39" y1="54" x2="72" y2="54" stroke="#0f4c81" stroke-width="1.3" marker-end="url(#a1)"/>
+      <line x1="158" y1="54" x2="216" y2="54" stroke="#0f4c81" stroke-width="1.3" marker-end="url(#a1)"/>
+      <line x1="340" y1="47" x2="422" y2="33" stroke="#1e8449" stroke-width="1.4" marker-end="url(#a3)"/>
+      <text x="380" y="34" font-size="7.1" fill="#1e8449">Valider</text>
+      <line x1="340" y1="62" x2="422" y2="76" stroke="#c0392b" stroke-width="1.4" marker-end="url(#a1)"/>
+      <text x="378" y="83" font-size="7.1" fill="#c0392b">Rejeter (+motif)</text>
+      <line x1="528" y1="32" x2="575" y2="32" stroke="#0f4c81" stroke-width="1.3" marker-end="url(#a1)"/>
+
+      <!-- B. Sync -->
+      <line x1="12" y1="103" x2="668" y2="103" stroke="#e1e8ef"/>
+      <text x="14" y="120" font-size="8.8" font-weight="bold" fill="#0f4c81">B. Statut de synchronisation SQLite ↔ API REST :</text>
+      <circle cx="32" cy="149" r="7" fill="#1b2631"/>
+      <rect x="74" y="135" width="128" height="28" rx="9" fill="#fef5e7" stroke="#d68910" stroke-width="1.5"/>
+      <text x="138" y="153" text-anchor="middle" font-size="8.4" font-weight="bold" fill="#b9770e">Local (en attente)</text>
+
+      <rect x="284" y="135" width="128" height="28" rx="9" fill="#e8f6ee" stroke="#1e8449" stroke-width="1.5"/>
+      <text x="348" y="153" text-anchor="middle" font-size="8.4" font-weight="bold" fill="#1e8449">Synchronisé</text>
+
+      <rect x="504" y="135" width="128" height="28" rx="9" fill="#fdedec" stroke="#c0392b" stroke-width="1.5"/>
+      <text x="568" y="153" text-anchor="middle" font-size="8.4" font-weight="bold" fill="#c0392b">Erreur sync</text>
+
+      <line x1="39" y1="149" x2="72" y2="149" stroke="#0f4c81" stroke-width="1.3" marker-end="url(#a1)"/>
+      <line x1="202" y1="144" x2="282" y2="144" stroke="#1e8449" stroke-width="1.3" marker-end="url(#a3)"/>
+      <text x="242" y="139" text-anchor="middle" font-size="7.1" fill="#1e8449">Push OK</text>
+      <line x1="284" y1="155" x2="204" y2="155" stroke="#d68910" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#a1)"/>
+      <text x="242" y="166" text-anchor="middle" font-size="6.9" fill="#5d6d7e">Modif locale</text>
+      <line x1="412" y1="149" x2="502" y2="149" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#a1)"/>
+      <text x="457" y="143" text-anchor="middle" font-size="7.1" fill="#c0392b">Rejet serveur</text>
+
+      <!-- C. Véhicule -->
+      <line x1="12" y1="178" x2="668" y2="178" stroke="#e1e8ef"/>
+      <text x="14" y="195" font-size="8.8" font-weight="bold" fill="#0f4c81">C. Cycle de vie opérationnel d’un véhicule :</text>
+      <circle cx="32" cy="224" r="7" fill="#1b2631"/>
+      <rect x="74" y="210" width="118" height="28" rx="9" fill="#e8f6ee" stroke="#1e8449" stroke-width="1.5"/>
+      <text x="133" y="228" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#1e8449">Actif</text>
+
+      <rect x="284" y="210" width="134" height="28" rx="9" fill="#fef5e7" stroke="#d68910" stroke-width="1.5"/>
+      <text x="351" y="228" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#b9770e">En maintenance</text>
+
+      <rect x="504" y="210" width="128" height="28" rx="9" fill="#fdedec" stroke="#c0392b" stroke-width="1.5"/>
+      <text x="568" y="228" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#c0392b">Immobilisé</text>
+
+      <line x1="39" y1="224" x2="72" y2="224" stroke="#0f4c81" stroke-width="1.3" marker-end="url(#a1)"/>
+      <line x1="192" y1="219" x2="282" y2="219" stroke="#d68910" stroke-width="1.3" marker-end="url(#a1)"/>
+      <text x="237" y="214" text-anchor="middle" font-size="7">Révision</text>
+      <line x1="284" y1="230" x2="194" y2="230" stroke="#1e8449" stroke-width="1.3" marker-end="url(#a3)"/>
+      <text x="237" y="241" text-anchor="middle" font-size="7">Remise en service</text>
+      <line x1="418" y1="219" x2="502" y2="219" stroke="#c0392b" stroke-width="1.3" marker-end="url(#a1)"/>
+      <text x="460" y="214" text-anchor="middle" font-size="7">Panne grave</text>
+      <line x1="504" y1="230" x2="420" y2="230" stroke="#0f4c81" stroke-width="1.3" marker-end="url(#a1)"/>
+      <text x="460" y="241" text-anchor="middle" font-size="7">Prise en charge</text>
+    </svg>
+    <div class="caption">Figure 6 — Diagrammes d’états-transitions UML (bon de carburant, synchronisation et véhicule).</div>
+  </div>
+
+  <h2>6.2 Diagramme de Déploiement &amp; Composants (UML)</h2>
+  <div class="diagram-box">
+    <svg width="680" height="205" viewBox="0 0 680 205" xmlns="http://www.w3.org/2000/svg">
+      <!-- Android Node -->
+      <rect x="12" y="14" width="388" height="178" rx="8" fill="#eef5fc" stroke="#0f4c81" stroke-width="2"/>
+      <text x="206" y="33" text-anchor="middle" font-size="9.8" font-weight="bold" fill="#0f4c81">&lt;&lt;device&gt;&gt; Smartphone Android (API ≥ 24)</text>
+
+      <rect x="26" y="46" width="360" height="36" rx="5" fill="#fff" stroke="#2980b9" stroke-width="1.3"/>
+      <text x="206" y="62" text-anchor="middle" font-size="8.5" font-weight="bold">Couche Présentation Flutter (Stateless / StatefulWidget)</text>
+      <text x="206" y="74" text-anchor="middle" font-size="7.5" fill="#5d6d7e">Auth • Dashboard fl_chart • Bons • Scan OCR • Flotte • Stations • Profil</text>
+
+      <rect x="26" y="92" width="360" height="34" rx="5" fill="#fff" stroke="#e67e22" stroke-width="1.3"/>
+      <text x="206" y="108" text-anchor="middle" font-size="8.5" font-weight="bold">Couche Services (Dart)</text>
+      <text x="206" y="120" text-anchor="middle" font-size="7.4" fill="#5d6d7e">AuthService • OcrService • ValidationService • SyncService • StatsService • ApiService</text>
+
+      <rect x="26" y="138" width="114" height="40" rx="5" fill="#0f4c81"/>
+      <text x="83" y="155" text-anchor="middle" font-size="8.2" font-weight="bold" fill="#fff">SQLite (sqflite)</text>
+      <text x="83" y="168" text-anchor="middle" font-size="7.1" fill="#d6e6f5">6 tables locales</text>
+
+      <rect x="149" y="138" width="114" height="40" rx="5" fill="#e67e22"/>
+      <text x="206" y="155" text-anchor="middle" font-size="8.2" font-weight="bold" fill="#fff">ML Kit OCR</text>
+      <text x="206" y="168" text-anchor="middle" font-size="7.1" fill="#fef6ec">On-device (latin)</text>
+
+      <rect x="272" y="138" width="114" height="40" rx="5" fill="#1e8449"/>
+      <text x="329" y="155" text-anchor="middle" font-size="8.2" font-weight="bold" fill="#fff">Stockage Local</text>
+      <text x="329" y="168" text-anchor="middle" font-size="7.1" fill="#e8f6ee">Tickets + Prefs</text>
+
+      <!-- Server Node -->
+      <rect x="468" y="28" width="200" height="150" rx="8" fill="#fef6ec" stroke="#e67e22" stroke-width="2"/>
+      <text x="568" y="48" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#b95d0a">&lt;&lt;server&gt;&gt; PC / VPS</text>
+      <text x="568" y="61" text-anchor="middle" font-size="7.9" fill="#5d6d7e">Node.js ≥ 22.5 • Port 3000</text>
+
+      <rect x="484" y="74" width="168" height="38" rx="5" fill="#fff" stroke="#e67e22" stroke-width="1.3"/>
+      <text x="568" y="90" text-anchor="middle" font-size="8.3" font-weight="bold">Express API REST</text>
+      <text x="568" y="103" text-anchor="middle" font-size="7.3" fill="#5d6d7e">Middleware JWT / RBAC + bcrypt</text>
+
+      <rect x="484" y="124" width="168" height="40" rx="5" fill="#e67e22"/>
+      <text x="568" y="141" text-anchor="middle" font-size="8.3" font-weight="bold" fill="#fff">SQLite Serveur (WAL)</text>
+      <text x="568" y="154" text-anchor="middle" font-size="7.2" fill="#fef6ec">api/data/fleet_fuel.db</text>
+
+      <line x1="400" y1="108" x2="466" y2="108" stroke="#0f4c81" stroke-width="2" marker-end="url(#a1)"/>
+      <text x="433" y="97" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#0f4c81">HTTP / JSON</text>
+      <text x="433" y="121" text-anchor="middle" font-size="7.1" fill="#5d6d7e">Bearer JWT</text>
+    </svg>
+    <div class="caption">Figure 7 — Diagramme de déploiement physique et communication hors ligne ↔ API REST.</div>
+  </div>
+
+  <!-- PAGE 8 : API, BIBLIOTHÈQUES & PERMISSIONS -->
+  <div class="page-break"></div>
+  <h1>7. API REST, bibliothèques et permissions Android</h1>
+
+  <h2>7.1 Endpoints de l’API REST (<code>http://&lt;host&gt;:3000/api</code>)</h2>
+  <table>
+    <thead>
+      <tr><th>Méthode</th><th>Endpoint</th><th>Accès / Rôle</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>GET</td><td><code>/health</code></td><td>Public</td><td>Vérification de disponibilité du serveur</td></tr>
+      <tr><td>POST</td><td><code>/auth/register</code>, <code>/auth/login</code></td><td>Public</td><td>Inscription et connexion avec génération de jeton JWT</td></tr>
+      <tr><td>GET</td><td><code>/auth/me</code>, <code>/auth/users</code></td><td>JWT / Admin-Gest.</td><td>Profil connecté et liste des comptes</td></tr>
+      <tr><td>GET/POST/PUT/PATCH</td><td><code>/stations</code>, <code>/stations/:id/toggle</code></td><td>JWT / Gest.-Admin</td><td>CRUD stations + activation/désactivation</td></tr>
+      <tr><td>GET/POST/PUT/DELETE</td><td><code>/conducteurs</code></td><td>JWT / Gest.-Admin</td><td>CRUD conducteurs avec protection référentielle</td></tr>
+      <tr><td>GET/POST/PUT/DELETE</td><td><code>/vehicules</code>, <code>/vehicules/:id</code></td><td>JWT / Gest.-Admin</td><td>CRUD véhicules + historique affectations et pleins</td></tr>
+      <tr><td>GET/POST/PATCH/DELETE</td><td><code>/bons</code>, <code>/bons/:id/statut</code></td><td>JWT (filtré RBAC)</td><td>Filtrage par rôle, contrôles métier, anti-doublon, validation/rejet</td></tr>
+      <tr><td>POST / GET</td><td><code>/sync/push</code>, <code>/sync/pull</code>, <code>/sync/stats</code></td><td>JWT</td><td>Synchronisation bidirectionnelle hors ligne ↔ serveur</td></tr>
+    </tbody>
+  </table>
+
+  <h2>7.2 Dépendances Flutter (<code>app/pubspec.yaml</code>)</h2>
+  <table>
+    <thead><tr><th>Package</th><th>Version</th><th>Rôle dans l’application</th></tr></thead>
+    <tbody>
+      <tr><td><code>sqflite</code> / <code>path</code> / <code>path_provider</code></td><td>^2.4.8 / ^1.9.1 / ^2.1.7</td><td>Base locale SQLite et stockage persistant des photos tickets</td></tr>
+      <tr><td><code>http</code> / <code>connectivity_plus</code></td><td>^1.7.0 / ^7.3.2</td><td>Client REST JWT et détection de connectivité réseau</td></tr>
+      <tr><td><code>shared_preferences</code> / <code>crypto</code></td><td>^2.5.6 / ^3.0.8</td><td>Persistance session/URL API et hash SHA-256 salé hors ligne</td></tr>
+      <tr><td><code>image_picker</code></td><td>^1.2.4</td><td>Capture photo caméra et sélection depuis la galerie Android</td></tr>
+      <tr><td><code>google_mlkit_text_recognition</code></td><td>^1.0.3</td><td>Reconnaissance OCR latine directement sur le téléphone</td></tr>
+      <tr><td><code>fl_chart</code> / <code>intl</code></td><td>^1.3.2 / ^0.20.3</td><td>Graphiques bonus (barres &amp; camembert) et formatage FCFA/dates</td></tr>
+    </tbody>
+  </table>
+
+  <h2>7.3 Permissions Android configurées (<code>AndroidManifest.xml</code>)</h2>
+  <table>
+    <thead><tr><th>Permission / Directive</th><th>Justification</th></tr></thead>
+    <tbody>
+      <tr><td><code>INTERNET</code> &amp; <code>ACCESS_NETWORK_STATE</code></td><td>Communication avec l’API REST et contrôle de connectivité avant synchronisation.</td></tr>
+      <tr><td><code>CAMERA</code> (<code>required="false"</code>)</td><td>Photographier un ticket de carburant à la station-service.</td></tr>
+      <tr><td><code>READ_MEDIA_IMAGES</code> &amp; <code>READ_EXTERNAL_STORAGE (≤ API 32)</code></td><td>Importer une image de ticket depuis la galerie sur toutes versions d’Android.</td></tr>
+      <tr><td><code>com.google.mlkit.vision.DEPENDENCIES = ocr</code></td><td>Provisionnement automatique du modèle OCR latin à l’installation.</td></tr>
+      <tr><td><code>usesCleartextTraffic="true"</code></td><td>Autorise les requêtes HTTP locales vers l’API REST sur réseau Wi-Fi / émulateur.</td></tr>
+    </tbody>
+  </table>
+
+  <!-- PAGE 9 : RBAC, CONTRÔLES MÉTIER & OCR -->
+  <div class="page-break"></div>
+  <h1>8. Matrice RBAC, contrôles métier et validation OCR</h1>
+
+  <h2>8.1 Matrice des droits d’accès (4 rôles pris en charge)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Fonctionnalité</th>
+        <th style="text-align:center;">Gestionnaire</th>
+        <th style="text-align:center;">Conducteur</th>
+        <th style="text-align:center;">Administrateur <em>(bonus)</em></th>
+        <th style="text-align:center;">Agent station <em>(bonus)</em></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Tableau de bord &amp; graphiques <code>fl_chart</code></td><td style="text-align:center;">Flotte entière</td><td style="text-align:center;">Ses pleins</td><td style="text-align:center;">Flotte entière</td><td style="text-align:center;">Vue globale</td></tr>
+      <tr><td>Scanner un ticket (OCR) &amp; saisir un bon</td><td style="text-align:center;">✓</td><td style="text-align:center;">✓</td><td style="text-align:center;">✓</td><td style="text-align:center;">✓</td></tr>
+      <tr><td>Liste des bons avec recherche &amp; filtres</td><td style="text-align:center;">Tous</td><td style="text-align:center;">Uniquement les siens</td><td style="text-align:center;">Tous</td><td style="text-align:center;">Tous</td></tr>
+      <tr><td>Valider / Rejeter un bon (avec motif)</td><td style="text-align:center;">✓</td><td style="text-align:center;">—</td><td style="text-align:center;">✓</td><td style="text-align:center;">—</td></tr>
+      <tr><td>CRUD Véhicules, Affectations &amp; Conducteurs</td><td style="text-align:center;">✓</td><td style="text-align:center;">Lecture véhicules</td><td style="text-align:center;">✓</td><td style="text-align:center;">—</td></tr>
+      <tr><td>CRUD Stations &amp; activation/désactivation</td><td style="text-align:center;">✓</td><td style="text-align:center;">—</td><td style="text-align:center;">✓</td><td style="text-align:center;">Lecture</td></tr>
+      <tr><td>Synchronisation &amp; config URL API REST</td><td style="text-align:center;">✓</td><td style="text-align:center;">✓</td><td style="text-align:center;">✓</td><td style="text-align:center;">✓</td></tr>
+    </tbody>
+  </table>
+
+  <h2>8.2 Contrôles métier &amp; anti-doublon</h2>
+  <ul>
+    <li><strong>Cohérence financière :</strong> <code>|montant - (litres × prix_unitaire)| ≤ max(50 FCFA, 2 %)</code>.</li>
+    <li><strong>Capacité réservoir :</strong> bloque tout plein où <code>litres &gt; capacite_reservoir</code> du véhicule.</li>
+    <li><strong>Progression kilométrique :</strong> impose <code>kilometrage &gt; kilometrage_precedent</code> (avec option explicite de saisie rétroactive).</li>
+    <li><strong>Anti-doublon double niveau :</strong> interdit un même <code>numero_bon</code> OU des données identiques (<code>vehicule + station + date/heure + litres + montant</code>), localement dans SQLite et côté API REST.</li>
+  </ul>
+
+  <h2>8.3 Validation OCR vérifiée sur les 3 tickets de l’examen</h2>
+  <table>
+    <thead>
+      <tr><th>Champ</th><th>Ticket 1</th><th>Ticket 2</th><th>Ticket 3</th><th>Statut test</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Station</td><td>Station Oasis Thiès</td><td>Station Horizon Mbour</td><td>Station Teranga Rufisque</td><td><span class="mini-pill pill-ok">100 % OK</span></td></tr>
+      <tr><td>Date et heure</td><td>14/12/2026 08:42</td><td>15/12/2026 14:15</td><td>16/12/2026 17:30</td><td><span class="mini-pill pill-ok">100 % OK</span></td></tr>
+      <tr><td>N° du bon</td><td><code>BC-2026-0142</code></td><td><code>BC-2026-0157</code></td><td><code>BC-2026-0163</code></td><td><span class="mini-pill pill-ok">100 % OK</span></td></tr>
+      <tr><td>Véhicule / Plaque</td><td>Camion Actros / <code>DK-4521-AB</code></td><td>Camion Renault / <code>DK-7712-EF</code></td><td>Toyota Hilux / <code>DK-8830-CD</code></td><td><span class="mini-pill pill-ok">100 % OK</span></td></tr>
+      <tr><td>Conducteur</td><td>Ibrahima SOW</td><td>Moussa FALL</td><td>Awa DIALLO</td><td><span class="mini-pill pill-ok">100 % OK</span></td></tr>
+      <tr><td>Kilométrage</td><td>184 320 km</td><td>251 604 km</td><td>96 750 km</td><td><span class="mini-pill pill-ok">100 % OK</span></td></tr>
+      <tr><td>Carburant</td><td>Gasoil</td><td>Gasoil</td><td>Super sans plomb</td><td><span class="mini-pill pill-ok">100 % OK</span></td></tr>
+      <tr><td>Litres / Prix unit.</td><td>85,00 L / 755 FCFA</td><td>120,00 L / 755 FCFA</td><td>42,30 L / 990 FCFA</td><td><span class="mini-pill pill-ok">100 % OK</span></td></tr>
+      <tr><td>Montant total</td><td><strong>64 175 FCFA</strong></td><td><strong>90 600 FCFA</strong></td><td><strong>41 877 FCFA</strong></td><td><span class="mini-pill pill-ok">100 % OK</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2>8.4 Résultats des tests qualité &amp; vérifications</h2>
+  <ul>
+    <li><code>flutter analyze</code> : <strong>No issues found</strong> (0 erreur, 0 avertissement, 0 info).</li>
+    <li><code>flutter test</code> : <strong>13/13 tests passés</strong> (<code>ocr_parser_test.dart</code>, <code>validation_test.dart</code>, <code>widget_test.dart</code>).</li>
+    <li>Tests end-to-end API REST : santé, inscription/JWT, RBAC (gestionnaire 6 bons / conducteur 2 bons), <code>/sync/push</code> des 3 tickets (<code>synced: 3</code> puis second appel anti-doublon <code>skipped: 3</code>).</li>
+    <li>Test sur appareil Android réel : installation APK signé vérifiée (<code>apksigner verify</code>) ; correction de la configuration R8 (<code>isMinifyEnabled = false</code> + règles ProGuard ML Kit) garantissant le fonctionnement de l’OCR en release.</li>
+  </ul>
+
+  <!-- PAGE 10 : APERÇUS ÉCRANS & TICKETS -->
+  <div class="page-break"></div>
+  <h1>9. Aperçus des écrans clés &amp; tickets de test</h1>
+
+  <div class="screens-grid">
+    <div>
+      <div class="phone">
+        <div class="phone-bar"><span>FleetFuel UIDT</span><span>API ⚙</span></div>
+        <div class="phone-content">
+          <div style="background:#0f4c81;color:#fff;border-radius:8px;padding:9px;text-align:center;margin-bottom:7px;">
+            <div style="font-size:10.5pt;font-weight:800;">⛽ FleetFuel</div>
+            <div style="font-size:6.6pt;opacity:0.85;">Gestion flotte &amp; carburant</div>
+          </div>
+          <div class="mini-card">
+            <b style="font-size:8.2pt;">Connexion</b>
+            <div class="mini-input" style="margin-top:4px;">gestionnaire@flotte.sn</div>
+            <div class="mini-input">••••••••••</div>
+            <div class="mini-btn">Se connecter</div>
+            <div style="text-align:center;color:#0f4c81;margin-top:4px;font-weight:600;">Créer un compte</div>
+          </div>
+          <div class="mini-card">
+            <b style="font-size:6.8pt;color:#e67e22;">🔑 Comptes de démo</b>
+            <div style="color:#5d6d7e;margin-top:2px;">• Gestionnaire • Conducteur<br/>• Admin • Agent de station</div>
+          </div>
+        </div>
+      </div>
+      <div class="phone-caption">1. Authentification &amp; config API</div>
+    </div>
+
+    <div>
+      <div class="phone">
+        <div class="phone-bar"><span>Tableau de bord</span><span>↻ Sync</span></div>
+        <div class="phone-content">
+          <div style="background:#0f4c81;color:#fff;border-radius:7px;padding:6px;margin-bottom:5px;">
+            <b>Bonjour, Amadou</b><br/><span style="font-size:6.3pt;opacity:0.85;">Gestionnaire • JWT actif</span>
+          </div>
+          <div class="mini-kpi-row">
+            <div class="mini-kpi"><span>Véhicules actifs</span><b>3 / 4</b></div>
+            <div class="mini-kpi"><span>Conducteurs</span><b>3</b></div>
+            <div class="mini-kpi"><span>Total litres</span><b>486,0 L</b></div>
+            <div class="mini-kpi"><span>Dépenses mois</span><b>157k F</b></div>
+          </div>
+          <div class="mini-card">
+            <b>Dépenses / mois (fl_chart)</b>
+            <div style="display:flex;align-items:flex-end;gap:14px;height:40px;justify-content:center;padding-top:5px;">
+              <div style="width:22px;height:25px;background:#0f4c81;border-radius:3px 3px 0 0;"></div>
+              <div style="width:22px;height:33px;background:#e67e22;border-radius:3px 3px 0 0;"></div>
+            </div>
+            <div style="display:flex;justify-content:center;gap:16px;font-size:6.3pt;color:#5d6d7e;"><span>Nov 26</span><span>Déc 26</span></div>
+          </div>
+          <div class="mini-btn-sec">Scanner un ticket</div>
+        </div>
+      </div>
+      <div class="phone-caption">2. Tableau de bord &amp; fl_chart</div>
+    </div>
+
+    <div>
+      <div class="phone">
+        <div class="phone-bar"><span>Scanner un ticket</span><span>OCR</span></div>
+        <div class="phone-content">
+          <div class="mini-card">
+            <b>1. Source de l’image</b>
+            <div class="mini-btn">📷 Caméra</div>
+            <div style="border:1px solid #0f4c81;color:#0f4c81;text-align:center;padding:3px;border-radius:5px;margin-top:4px;font-weight:700;">🖼 Galerie</div>
+          </div>
+          <div class="mini-card">
+            <b style="color:#1e8449;">2. Résultat : 10/10 champs</b>
+            <div style="margin-top:3px;line-height:1.38;">
+              ✓ Station Oasis Thiès<br/>
+              ✓ BC-2026-0142 • 14/12/2026<br/>
+              ✓ DK-4521-AB • Ibrahima SOW<br/>
+              ✓ 184 320 km • Gasoil<br/>
+              ✓ 85,00 L × 755 = <b>64 175 F</b>
+            </div>
+            <div class="mini-btn">Vérifier &amp; enregistrer</div>
+          </div>
+        </div>
+      </div>
+      <div class="phone-caption">3. Scan OCR &amp; pré-remplissage</div>
+    </div>
+  </div>
+
+  <div class="screens-grid" style="grid-template-columns: repeat(2, 1fr); max-width: 72%; margin: 0 auto 12px auto;">
+    <div>
+      <div class="phone">
+        <div class="phone-bar"><span>Bons de carburant</span><span>Filtres ⚙</span></div>
+        <div class="phone-content">
+          <div class="mini-input">🔍 N° bon, plaque, station...</div>
+          <div style="margin-bottom:5px;">
+            <span class="mini-pill pill-blue">Tous</span>
+            <span class="mini-pill pill-wait">Attente</span>
+            <span class="mini-pill pill-ok">Validé</span>
+            <span class="mini-pill pill-err">Rejeté</span>
+          </div>
+          <div class="mini-card">
+            <div style="display:flex;justify-content:space-between;"><b style="color:#0f4c81;">BC-2026-0142</b><span class="mini-pill pill-wait">En attente</span></div>
+            DK-4521-AB • Oasis Thiès<br/><b>85,00 L — 64 175 FCFA</b> <span class="mini-pill pill-ok">Sync</span>
+          </div>
+          <div class="mini-card">
+            <div style="display:flex;justify-content:space-between;"><b style="color:#0f4c81;">BC-2026-0118</b><span class="mini-pill pill-ok">Validé</span></div>
+            DK-4521-AB • Sahel Diamniadio<br/><b>110,00 L — 83 050 FCFA</b> <span class="mini-pill pill-ok">Sync</span>
+          </div>
+        </div>
+      </div>
+      <div class="phone-caption">4. Liste des bons, recherche &amp; filtres</div>
+    </div>
+
+    <div>
+      <div class="phone">
+        <div class="phone-bar"><span>DK-4521-AB</span><span>✎ 🗑</span></div>
+        <div class="phone-content">
+          <div class="mini-card">
+            <div style="display:flex;justify-content:space-between;"><b>Camion Actros</b><span class="mini-pill pill-ok">Actif</span></div>
+            Type : Camion • Gasoil<br/>
+            Réservoir : 400 L • 184 000 km<br/>
+            Conso. moy. : <b>31,4 L/100 km</b>
+          </div>
+          <div class="mini-card">
+            <b style="color:#0f4c81;">Affectations</b><br/>
+            • Ibrahima Sow (depuis 01/09/2026)
+          </div>
+          <div class="mini-card">
+            <b style="color:#e67e22;">Historique des pleins</b><br/>
+            • BC-2026-0118 — 83 050 FCFA<br/>
+            • BC-2026-0110 — 71 725 FCFA
+          </div>
+        </div>
+      </div>
+      <div class="phone-caption">5. Détail véhicule &amp; historique</div>
+    </div>
+  </div>
+
+  <h2>9.1 Tickets PNG de test fournis dans le dépôt (<code>assets_sample_tickets/</code>)</h2>
+  <div class="tickets-preview">
+    <img src="../assets_sample_tickets/ticket_carburant_1.png" alt="Ticket 1" />
+    <img src="../assets_sample_tickets/ticket_carburant_2.png" alt="Ticket 2" />
+    <img src="../assets_sample_tickets/ticket_carburant_3.png" alt="Ticket 3" />
+  </div>
+
+  <!-- PAGE 11 : GUIDE DE LANCEMENT & APK -->
+  <div class="page-break"></div>
+  <h1>10. Guide d’installation, lancement et compilation</h1>
+
+  <h2>10.1 Cloner le dépôt et démarrer le backend API REST (Node.js ≥ 22.5)</h2>
+  <pre>git clone https://github.com/Marb312/gestion_flotte_carburant.git
+cd gestion_flotte_carburant/api
+copy .env.example .env      # Sous Linux/macOS : cp .env.example .env
+# Personnaliser JWT_SECRET dans .env
+npm install
+npm start                   # Démarre sur http://0.0.0.0:3000</pre>
+  <p>
+    La base SQLite serveur (<code>api/data/fleet_fuel.db</code>) est initialisée automatiquement au premier lancement.
+    Vérification rapide : <code>http://localhost:3000/api/health</code>.
+  </p>
+
+  <h2>10.2 Lancer l’application Flutter &amp; configurer l’URL API</h2>
+  <pre>cd ../app
+flutter pub get
+flutter analyze
+flutter test
+flutter run</pre>
+  <ul>
+    <li><strong>Émulateur Android :</strong> l’URL par défaut <code>http://10.0.2.2:3000/api</code> pointe vers le PC hôte.</li>
+    <li><strong>Téléphone physique :</strong> dans <em>Configurer l’API REST</em> ou <em>Profil → Modifier</em>, saisir <code>http://&lt;IP-LOCALE-DU-PC&gt;:3000/api</code> (ex. <code>http://192.168.1.84:3000/api</code>) puis cliquer sur <strong>Tester la connexion</strong>.</li>
+    <li><strong>Comptes de démonstration :</strong> <code>gestionnaire@flotte.sn / Fleet2026!</code>, <code>ibrahima.sow@flotte.sn / Driver2026!</code>, <code>admin@flotte.sn / Admin2026!</code>, <code>agent@flotte.sn / Agent2026!</code>.</li>
+  </ul>
+
+  <h2>10.3 Compiler les APKs Android signés (<code>--split-per-abi</code>)</h2>
+  <pre># 1. Générer un keystore local (strictement exclu de Git)
+keytool -genkey -v -keystore app/android/keystore/release.jks -keyalg RSA -keysize 2048 -validity 10000 -alias fleetfuel
+
+# 2. Copier app/android/key.properties.example vers app/android/key.properties et renseigner les mots de passe
+
+# 3. Compiler les APKs découpés par architecture CPU
+cd app
+flutter build apk --split-per-abi</pre>
+  <p>
+    Les APKs signés sont produits dans <code>app/build/app/outputs/flutter-apk/</code> (<code>app-arm64-v8a-release.apk</code>,
+    <code>app-armeabi-v7a-release.apk</code>, <code>app-x86_64-release.apk</code>) et publiés dans la section
+    <strong>Releases</strong> du dépôt GitHub <code>https://github.com/Marb312/gestion_flotte_carburant/releases</code>.
+  </p>
+
+  <h2>10.4 Sécurité, confidentialité et limites documentées</h2>
+  <ul>
+    <li><strong>Secrets protégés :</strong> <code>.gitignore</code> exclut strictement <code>.env</code>, <code>*.jks</code>, <code>*.keystore</code>, <code>key.properties</code>, <code>api/data/*.db*</code> et les artefacts de build.</li>
+    <li><strong>Mots de passe :</strong> hachés via <code>bcryptjs</code> côté API et <code>SHA-256</code> salé côté SQLite mobile.</li>
+    <li><strong>Évolutions futures identifiées :</strong>
+      <ul>
+        <li>Téléversement binaire multipart des photos de tickets vers un stockage objet distant (actuellement, la photo reste stockée localement et son nom de fichier est synchronisé avec l’API).</li>
+        <li>Export PDF/CSV mensuel des rapports de consommation directement depuis le tableau de bord.</li>
+      </ul>
+    </li>
+  </ul>
+
+</body>
+</html>
